@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>¿Quieres ser mi San Valentín? 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #fde2e4, #e0c3fc);
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      background: #ffffffcc;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    h1 {
+      color: #ff6f91;
+      font-size: 1.6em;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #555;
+      font-size: 1em;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 22px;
+      border-radius: 25px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #ff85a2;
+      color: white;
+      font-size: 1em;
+    }
+
+    #noBtn {
+      background: #cdb4db;
+      color: white;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .hearts {
+      position: absolute;
+      top: -20px;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff85a2;
+      font-size: 18px;
+      animation: float 6s infinite ease-in;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0);
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-120vh);
+        opacity: 0;
+      }
+    }
+
+    .confirm {
+      margin-top: 20px;
+    }
+
+    .confirm a {
+      text-decoration: none;
+      background: #25D366;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 25px;
+      display: inline-block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="mainContent">
+    <h1>¿Quieres, aceptas ser mi San Valentín? 💕</h1>
+    <p>
+      Aunque no es seguro que podamos vernos para pedírtelo presencialmente,
+      me gustaría poder celebrar un día tan bonito contigo.
+      A pesar de que ese día, por motivos de trabajo, no estaré,
+      me gustaría celebrarlo y principalmente celebrarte a ti.
+    </p>
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="accept()">Sí 💖</button>
+      <button id="noBtn" onclick="growYes()">No 🙈</button>
+    </div>
+  </div>
+
+  <div class="container hidden" id="accepted">
+    <h1>💘 Eres la niña más hermosa 💘</h1>
+    <p>Gracias por decir que sí, me haces muy feliz.</p>
+    <div class="confirm">
+      <a href="https://wa.me/50767276549?text=Sí%20acepto%20ser%20tu%20San%20Valentín%20💖"
+         target="_blank">
+        Confirmar por WhatsApp 💬
+      </a>
+    </div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    let yesSize = 1;
+
+    function growYes() {
+      yesSize += 0.2;
+      document.getElementById("yesBtn").style.transform = `scale(${yesSize})`;
+    }
+
+    function accept() {
+      document.getElementById("mainContent").classList.add("hidden");
+      document.getElementById("accepted").classList.remove("hidden");
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.getElementById("hearts").appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
